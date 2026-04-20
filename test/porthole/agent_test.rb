@@ -1,25 +1,14 @@
+# frozen_string_literal: true
+
 require "test_helper"
 
 class AgentTest < Minitest::Test
+  include CredentialsHelper
+
   PAYLOAD = {
     "repository"  => { "full_name" => "acme/myapp" },
     "head_commit" => { "id" => "abc123", "message" => "Ship it", "url" => "https://example.com" }
   }.freeze
-
-  DUMMY_TWITTER_ENV = {
-    "TWITTER_API_KEY"      => "ak",
-    "TWITTER_API_SECRET"   => "as",
-    "TWITTER_ACCESS_TOKEN" => "at",
-    "TWITTER_ACCESS_SECRET"=> "as2"
-  }.freeze
-
-  def setup
-    DUMMY_TWITTER_ENV.each { |k, v| ENV[k] = v }
-  end
-
-  def teardown
-    DUMMY_TWITTER_ENV.each_key { |k| ENV.delete(k) }
-  end
 
   def test_run_raises_not_implemented
     stub_request(:post, "https://api.anthropic.com/v1/messages")

@@ -1,4 +1,5 @@
 require_relative "porthole/version"
+require_relative "porthole/credentials"
 require_relative "porthole/config"
 require_relative "porthole/github"
 require_relative "porthole/twitter"

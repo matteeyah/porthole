@@ -8,7 +8,7 @@ module Porthole
 
     def initialize(config)
       @config = config
-      @client = Anthropic::Client.new
+      @client = Anthropic::Client.new(api_key: Credentials.get("ANTHROPIC_API_KEY"))
     end
 
     def generate(event)

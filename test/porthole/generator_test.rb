@@ -1,7 +1,12 @@
+# frozen_string_literal: true
+
 require "test_helper"
 
 class GeneratorTest < Minitest::Test
+  include CredentialsHelper
+
   def setup
+    super
     @config    = Porthole::Config.new("/nonexistent/porthole.yml")
     @generator = Porthole::Generator.new(@config)
   end

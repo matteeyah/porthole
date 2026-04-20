@@ -1,24 +1,17 @@
+# frozen_string_literal: true
+
 require "test_helper"
 
 class TwitterTest < Minitest::Test
-  DUMMY_ENV = {
-    "TWITTER_API_KEY"      => "ak",
-    "TWITTER_API_SECRET"   => "as",
-    "TWITTER_ACCESS_TOKEN" => "at",
-    "TWITTER_ACCESS_SECRET"=> "as2"
-  }.freeze
+  include CredentialsHelper
 
   def setup
-    DUMMY_ENV.each { |k, v| ENV[k] = v }
+    super
     @twitter = Porthole::Twitter.new
   end
 
-  def teardown
-    DUMMY_ENV.each_key { |k| ENV.delete(k) }
-  end
-
-  def test_raises_key_error_without_env_vars
-    DUMMY_ENV.each_key { |k| ENV.delete(k) }
+  def test_raises_key_error_without_credentials
+    Porthole::Credentials.clear
     assert_raises(KeyError) { Porthole::Twitter.new }
   end
 end

@@ -7,15 +7,55 @@ require "json"
 require "optparse"
 
 # Usage:
+#   porthole auth login                                                           # save credentials
+#   porthole auth status                                                          # show credential sources
+#   porthole auth logout                                                          # remove stored credentials
 #   porthole [--format=webhook] <payload.json>
 #   gh pr view <number> --json number,title,body,url,headRepository | porthole --format=pr
 #   gh api repos/OWNER/REPO/commits/SHA | porthole --format=commit
+#
+# Credentials are stored in ~/.config/porthole/credentials.yml (chmod 600).
+# Environment variables take precedence over stored credentials when both are set.
+
+if ARGV[0] == "auth"
+  require "io/console"
+
+  case ARGV[1]
+  when "login"
+    puts "Enter credentials (input hidden):"
+    data = {}
+    Porthole::Credentials::KEYS.each do |key|
+      print "  #{key}: "
+      data[key] = $stdin.noecho(&:gets).chomp
+      puts
+    end
+    Porthole::Credentials.save(data)
+    puts "Credentials saved to #{Porthole::Credentials.path}"
+  when "logout"
+    Porthole::Credentials.clear
+    puts "Credentials cleared."
+  when "status"
+    Porthole::Credentials.status.each do |key, source|
+      puts source ? "  #{key}: set (#{source})" : "  #{key}: not set"
+    end
+  else
+    warn "Usage: porthole auth [login|logout|status]"
+    exit 1
+  end
+  exit
+end
 
 format = :webhook
 
 OptionParser.new do |opts|
-  opts.banner = "Usage: porthole [--format=webhook|pr|commit] [file]\n" \
+  opts.banner = "Usage: porthole auth [login|logout|status]\n" \
+                "       porthole [--format=webhook|pr|commit] [file]\n" \
                 "       Reads JSON from file or stdin when no file is given.\n\n" \
+                "Credentials:\n" \
+                "  porthole auth login    Save API credentials to ~/.config/porthole/credentials.yml\n" \
+                "  porthole auth status   Show which credentials are set and their source\n" \
+                "  porthole auth logout   Remove stored credentials\n\n" \
+                "  Environment variables override stored credentials when both are set.\n\n" \
                 "gh examples:\n" \
                 "  gh pr view <number> --json number,title,body,url,headRepository | porthole --format=pr\n" \
                 "  gh api repos/OWNER/REPO/commits/SHA | porthole --format=commit"

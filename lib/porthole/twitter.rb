@@ -7,10 +7,10 @@ module Porthole
     # TWITTER_ACCESS_TOKEN, TWITTER_ACCESS_SECRET env vars.
     def initialize
       @client = X::Client.new(
-        api_key:             ENV.fetch("TWITTER_API_KEY"),
-        api_key_secret:      ENV.fetch("TWITTER_API_SECRET"),
-        access_token:        ENV.fetch("TWITTER_ACCESS_TOKEN"),
-        access_token_secret: ENV.fetch("TWITTER_ACCESS_SECRET")
+        api_key:             Credentials.get("TWITTER_API_KEY"),
+        api_key_secret:      Credentials.get("TWITTER_API_SECRET"),
+        access_token:        Credentials.get("TWITTER_ACCESS_TOKEN"),
+        access_token_secret: Credentials.get("TWITTER_ACCESS_SECRET")
       )
     end
 

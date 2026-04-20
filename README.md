@@ -73,15 +73,37 @@ payload = JSON.parse(`gh api repos/acme/myapp/commits/abc123`)
 Porthole.run(payload, format: :commit)
 ```
 
-## Environment variables
+## Credentials
 
-| Variable | Description |
+Run `porthole auth login` once to store your credentials:
+
+```sh
+porthole auth login
+```
+
+This prompts for each key and saves them to `~/.config/porthole/credentials.yml` (mode `0600`). After that, no environment variables are needed.
+
+| Credential | Description |
 |---|---|
 | `ANTHROPIC_API_KEY` | Claude API key for tweet generation |
 | `TWITTER_API_KEY` | Twitter/X OAuth consumer key |
 | `TWITTER_API_SECRET` | Twitter/X OAuth consumer secret |
 | `TWITTER_ACCESS_TOKEN` | Twitter/X OAuth access token |
 | `TWITTER_ACCESS_SECRET` | Twitter/X OAuth access token secret |
+
+Check what is set and where it came from:
+
+```sh
+porthole auth status
+```
+
+Remove stored credentials:
+
+```sh
+porthole auth logout
+```
+
+Environment variables override stored credentials when both are set, so CI and scripts continue to work without change.
 
 ## Target users
 
