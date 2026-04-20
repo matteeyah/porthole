@@ -6,7 +6,7 @@ require_relative "porthole/generator"
 require_relative "porthole/agent"
 
 module Porthole
-  def self.run(payload, config: Config.new)
-    Agent.new(config: config).run(payload)
+  def self.run(payload, format: :webhook, config: Config.new)
+    Agent.new(config: config).run(payload, format: format)
   end
 end

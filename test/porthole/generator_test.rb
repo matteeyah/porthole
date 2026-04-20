@@ -7,7 +7,7 @@ class GeneratorTest < Minitest::Test
   end
 
   def test_generate_raises_not_implemented
-    event = Porthole::GitHub.parse({})
+    event = Porthole::GitHub.parse({}, format: :webhook)
     assert_raises(NotImplementedError) { @generator.generate(event) }
   end
 end

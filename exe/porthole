@@ -3,10 +3,28 @@
 
 require_relative "../lib/porthole"
 
-# CLI entry point — thin wrapper over lib/porthole.rb
-# Usage: porthole <path-to-webhook-payload.json>
 require "json"
+require "optparse"
 
-payload_path = ARGV[0] or abort "Usage: porthole <payload.json>"
-payload = JSON.parse(File.read(payload_path))
-Porthole.run(payload)
+# Usage:
+#   porthole [--format=webhook] <payload.json>
+#   gh pr view <number> --json number,title,body,url,headRepository | porthole --format=pr
+#   gh api repos/OWNER/REPO/commits/SHA | porthole --format=commit
+
+format = :webhook
+
+OptionParser.new do |opts|
+  opts.banner = "Usage: porthole [--format=webhook|pr|commit] [file]\n" \
+                "       Reads JSON from file or stdin when no file is given.\n\n" \
+                "gh examples:\n" \
+                "  gh pr view <number> --json number,title,body,url,headRepository | porthole --format=pr\n" \
+                "  gh api repos/OWNER/REPO/commits/SHA | porthole --format=commit"
+
+  opts.on("--format=FORMAT", %w[webhook pr commit], "Input format: webhook (default), pr, commit") do |f|
+    format = f.to_sym
+  end
+end.parse!
+
+input = ARGV[0] ? File.read(ARGV[0]) : $stdin.read
+payload = JSON.parse(input)
+Porthole.run(payload, format: format)

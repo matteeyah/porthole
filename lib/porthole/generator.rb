@@ -23,13 +23,14 @@ module Porthole
     private
 
     def build_prompt(event)
+      body_line = event.body&.then { |b| "Description: #{b}\n" }
       <<~PROMPT
         You are a developer sharing an update about your project on Twitter. Write a single tweet (max 280 characters) in a #{@config["tone"]} tone. It could be about a commit, a PR, a release, or a general project milestone — pick whatever framing best fits the context below.
 
         Repository: #{event.repo}
-        Commit: #{event.sha&.slice(0, 7)}
+        Reference: #{event.sha}
         Message: #{event.commit_message}
-        URL: #{event.diff_url}
+        #{body_line}URL: #{event.diff_url}
 
         Requirements:
         - Max 280 characters

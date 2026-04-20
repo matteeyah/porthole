@@ -40,19 +40,37 @@ tone: casual       # casual | professional | excited
 
 ### CLI
 
+**Webhook payload (from GitHub push event):**
 ```sh
-porthole payload.json
+porthole --format=webhook payload.json
 ```
 
-Where `payload.json` is a GitHub webhook push event payload.
+**Pull request via `gh`:**
+```sh
+gh pr view <number> --json number,title,body,url,headRepository | porthole --format=pr
+```
+
+**Commit via `gh`:**
+```sh
+gh api repos/OWNER/REPO/commits/SHA | porthole --format=commit
+```
 
 ### Library
 
 ```ruby
 require "porthole"
 
+# Webhook
 payload = JSON.parse(request.body.read)
-Porthole.run(payload)
+Porthole.run(payload, format: :webhook)
+
+# PR
+payload = JSON.parse(`gh pr view 42 --json number,title,body,url,headRepository`)
+Porthole.run(payload, format: :pr)
+
+# Commit
+payload = JSON.parse(`gh api repos/acme/myapp/commits/abc123`)
+Porthole.run(payload, format: :commit)
 ```
 
 ## Environment variables

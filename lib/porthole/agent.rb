@@ -8,8 +8,8 @@ module Porthole
       @twitter   = Twitter.new
     end
 
-    def run(payload)
-      event  = GitHub.parse(payload)
+    def run(payload, format: :webhook)
+      event  = GitHub.parse(payload, format: format)
       tweet  = @generator.generate(event)
 
       if @config["auto_post"]
