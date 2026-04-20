@@ -1,7 +1,7 @@
 module Porthole
   class Config
     DEFAULTS = {
-      "auto_post" => false,
+      "auto_post" => true,
       "tone" => "casual"
     }.freeze
 
