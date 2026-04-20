@@ -6,8 +6,18 @@ class GeneratorTest < Minitest::Test
     @generator = Porthole::Generator.new(@config)
   end
 
-  def test_generate_raises_not_implemented
+  def test_generate_returns_tweet_text
+    stub_request(:post, "https://api.anthropic.com/v1/messages")
+      .to_return(
+        status: 200,
+        headers: { "Content-Type" => "application/json" },
+        body: JSON.dump(
+          id: "msg_123", type: "message", role: "assistant", model: "claude-sonnet-4-6",
+          content: [{ type: "text", text: "Hello tweet!" }],
+          stop_reason: "end_turn", usage: { input_tokens: 10, output_tokens: 5 }
+        )
+      )
     event = Porthole::GitHub.parse({}, format: :webhook)
-    assert_raises(NotImplementedError) { @generator.generate(event) }
+    assert_equal "Hello tweet!", @generator.generate(event)
   end
 end
