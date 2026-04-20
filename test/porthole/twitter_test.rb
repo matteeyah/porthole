@@ -18,10 +18,6 @@ class TwitterTest < Minitest::Test
     DUMMY_ENV.each_key { |k| ENV.delete(k) }
   end
 
-  def test_post_raises_not_implemented
-    assert_raises(NotImplementedError) { @twitter.post("hello") }
-  end
-
   def test_raises_key_error_without_env_vars
     DUMMY_ENV.each_key { |k| ENV.delete(k) }
     assert_raises(KeyError) { Porthole::Twitter.new }

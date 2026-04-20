@@ -3,6 +3,7 @@ PATH
   specs:
     porthole (0.1.0)
       anthropic (~> 1.35)
+      x (~> 0.14)
 
 GEM
   remote: https://rubygems.org/
@@ -10,10 +11,13 @@ GEM
     anthropic (1.35.0)
       cgi
       connection_pool
+    base64 (0.3.0)
     cgi (0.5.1)
     connection_pool (3.0.2)
     minitest (5.27.0)
     rake (13.4.2)
+    x (0.19.0)
+      base64 (>= 0.2)
 
 PLATFORMS
   arm64-darwin-25
@@ -26,11 +30,13 @@ DEPENDENCIES
 
 CHECKSUMS
   anthropic (1.35.0) sha256=a99ff2cfc3109e17c747d6b8ce810754b9af797a07d6ecd4d21c6321798b7abf
+  base64 (0.3.0) sha256=27337aeabad6ffae05c265c450490628ef3ebd4b67be58257393227588f5a97b
   cgi (0.5.1) sha256=e93fcafc69b8a934fe1e6146121fa35430efa8b4a4047c4893764067036f18e9
   connection_pool (3.0.2) sha256=33fff5ba71a12d2aa26cb72b1db8bba2a1a01823559fb01d29eb74c286e62e0a
   minitest (5.27.0) sha256=2d3b17f8a36fe7801c1adcffdbc38233b938eb0b4966e97a6739055a45fa77d5
   porthole (0.1.0)
   rake (13.4.2) sha256=cb825b2bd5f1f8e91ca37bddb4b9aaf345551b4731da62949be002fa89283701
+  x (0.19.0) sha256=98fe268ff405572b1ab9181526972008c009c2aec11236b1b24e2d57a02478c0
 
 BUNDLED WITH
   4.0.8
