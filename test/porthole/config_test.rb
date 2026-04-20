@@ -5,7 +5,7 @@ require "yaml"
 class ConfigTest < Minitest::Test
   def test_defaults_when_no_file
     config = Porthole::Config.new("/nonexistent/porthole.yml")
-    assert_equal false, config["auto_post"]
+    assert_equal true, config["auto_post"]
     assert_equal "casual", config["tone"]
   end
 
@@ -27,7 +27,7 @@ class ConfigTest < Minitest::Test
     file.close
 
     config = Porthole::Config.new(file.path)
-    assert_equal false,    config["auto_post"]
+    assert_equal true,     config["auto_post"]
     assert_equal "excited", config["tone"]
   ensure
     file.unlink
@@ -35,7 +35,7 @@ class ConfigTest < Minitest::Test
 
   def test_accessor_coerces_symbol_key
     config = Porthole::Config.new("/nonexistent/porthole.yml")
-    assert_equal false, config[:auto_post]
+    assert_equal true, config[:auto_post]
   end
 
   def test_accessor_returns_nil_for_unknown_key

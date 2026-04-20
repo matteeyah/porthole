@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 require "test_helper"
+require "tempfile"
+require "yaml"
 
 class AgentTest < Minitest::Test
   include CredentialsHelper
@@ -21,8 +23,13 @@ class AgentTest < Minitest::Test
           stop_reason: "end_turn", usage: { input_tokens: 10, output_tokens: 5 }
         )
       )
-    config = Porthole::Config.new("/nonexistent/porthole.yml")
+    file = Tempfile.new(["porthole", ".yml"])
+    file.write(YAML.dump("auto_post" => false))
+    file.close
+    config = Porthole::Config.new(file.path)
     agent  = Porthole::Agent.new(config: config)
     assert_raises(NotImplementedError) { agent.run(PAYLOAD) }
+  ensure
+    file&.unlink
   end
 end
