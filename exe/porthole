@@ -1,0 +1,12 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative "../lib/porthole"
+
+# CLI entry point — thin wrapper over lib/porthole.rb
+# Usage: porthole <path-to-webhook-payload.json>
+require "json"
+
+payload_path = ARGV[0] or abort "Usage: porthole <payload.json>"
+payload = JSON.parse(File.read(payload_path))
+Porthole.run(payload)

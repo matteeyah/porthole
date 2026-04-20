@@ -1,0 +1,21 @@
+require_relative "lib/porthole/version"
+
+Gem::Specification.new do |spec|
+  spec.name    = "porthole"
+  spec.version = Porthole::VERSION
+  spec.authors = ["Matija Čupić"]
+  spec.email   = ["matija@respondohub.com"]
+
+  spec.summary     = "Automatically market your project as you build it."
+  spec.description = "Porthole watches your GitHub activity and posts build-in-public " \
+                     "tweets on your behalf using Claude."
+  spec.license     = "MIT"
+
+  spec.required_ruby_version = ">= 3.1"
+
+  spec.files         = Dir["lib/**/*.rb", "exe/*", "porthole.gemspec"]
+  spec.executables   = ["porthole"]
+  spec.require_paths = ["lib"]
+
+  spec.add_dependency "anthropic-sdk", "~> 0.1"
+end
