@@ -2,7 +2,6 @@ require "test_helper"
 
 class TwitterTest < Minitest::Test
   DUMMY_ENV = {
-    "TWITTER_BEARER_TOKEN" => "bt",
     "TWITTER_API_KEY"      => "ak",
     "TWITTER_API_SECRET"   => "as",
     "TWITTER_ACCESS_TOKEN" => "at",

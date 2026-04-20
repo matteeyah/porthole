@@ -60,7 +60,6 @@ Porthole.run(payload)
 | Variable | Description |
 |---|---|
 | `ANTHROPIC_API_KEY` | Claude API key for tweet generation |
-| `TWITTER_BEARER_TOKEN` | Twitter/X API v2 bearer token |
 | `TWITTER_API_KEY` | Twitter/X OAuth consumer key |
 | `TWITTER_API_SECRET` | Twitter/X OAuth consumer secret |
 | `TWITTER_ACCESS_TOKEN` | Twitter/X OAuth access token |
