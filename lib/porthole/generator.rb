@@ -1,3 +1,5 @@
+require "anthropic"
+
 module Porthole
   class Generator
     # Generates a tweet from a parsed GitHub event using Claude.
@@ -6,10 +8,16 @@ module Porthole
 
     def initialize(config)
       @config = config
+      @client = Anthropic::Client.new
     end
 
     def generate(event)
-      raise NotImplementedError, "Generator#generate not yet implemented"
+      message = @client.messages.create(
+        model: MODEL,
+        max_tokens: 512,
+        messages: [{ role: "user", content: build_prompt(event) }]
+      )
+      message.content.find { |b| b.type == :text }&.text
     end
 
     private
