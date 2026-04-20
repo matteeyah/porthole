@@ -4,7 +4,7 @@ Gem::Specification.new do |spec|
   spec.name    = "porthole"
   spec.version = Porthole::VERSION
   spec.authors = ["Matija Čupić"]
-  spec.email   = ["matija@respondohub.com"]
+  spec.email   = ["mail@matteeyah.com"]
 
   spec.summary     = "Automatically market your project as you build it."
   spec.description = "Porthole watches your GitHub activity and posts build-in-public " \
@@ -18,4 +18,7 @@ Gem::Specification.new do |spec|
   spec.require_paths = ["lib"]
 
   spec.add_dependency "anthropic-sdk", "~> 0.1"
+
+  spec.add_development_dependency "minitest", "~> 5.0"
+  spec.add_development_dependency "rake", "~> 13.0"
 end
