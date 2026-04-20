@@ -1,0 +1,77 @@
+# Porthole
+
+> A window into what you're building.
+
+Porthole watches your GitHub activity and posts build-in-public updates on Twitter/X on your behalf. When you push code, it reads what changed, understands the context, and writes a tweet that sounds like a real developer — not a bot.
+
+## The problem
+
+Developers ship constantly but market rarely. Writing tweets about what you're building takes time and breaks flow. Most just skip it. Porthole removes the friction entirely.
+
+## How it works
+
+1. **Connect** your GitHub repo via webhook
+2. **Porthole reads** the diff, commit message, and surrounding context
+3. **Claude writes** a tweet in your voice — what changed, why it matters, what's next
+4. **Posts automatically** or lands in a review queue if you prefer
+
+## Installation
+
+```sh
+gem install porthole
+```
+
+Or add to your Gemfile:
+
+```ruby
+gem "porthole"
+```
+
+## Configuration
+
+Create a `porthole.yml` in your project root:
+
+```yaml
+auto_post: false   # true to post immediately, false for review queue
+tone: casual       # casual | professional | excited
+```
+
+## Usage
+
+### CLI
+
+```sh
+porthole payload.json
+```
+
+Where `payload.json` is a GitHub webhook push event payload.
+
+### Library
+
+```ruby
+require "porthole"
+
+payload = JSON.parse(request.body.read)
+Porthole.run(payload)
+```
+
+## Environment variables
+
+| Variable | Description |
+|---|---|
+| `ANTHROPIC_API_KEY` | Claude API key for tweet generation |
+| `TWITTER_BEARER_TOKEN` | Twitter/X API v2 bearer token |
+| `TWITTER_API_KEY` | Twitter/X OAuth consumer key |
+| `TWITTER_API_SECRET` | Twitter/X OAuth consumer secret |
+| `TWITTER_ACCESS_TOKEN` | Twitter/X OAuth access token |
+| `TWITTER_ACCESS_SECRET` | Twitter/X OAuth access token secret |
+
+## Target users
+
+- Indie hackers and solo devs building in public
+- Early-stage founders who need traction without a marketing hire
+- Open source maintainers who want visibility with no overhead
+
+## License
+
+MIT
